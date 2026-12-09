@@ -49,7 +49,7 @@ Los modelos de lenguaje a veces inventan citas. En esta competencia, **una cita 
 - Si la cita **no existe**, se descarta.
 - Si existe pero en **otra página**, se corrige la ubicación.
 - Un "Verificado" sin ninguna cita comprobada se convierte automáticamente en "No se puede evaluar".
-- Un "Contradicho" exige lo mismo: o un cálculo que no coincide, o una cita comprobada que muestre la contradicción.
+- Un "Contradicho" también exige pruebas: o un cálculo con el mismo método que no coincide, o **dos citas comprobadas que se contradigan entre sí** (por ejemplo, el texto y la tabla). Un archivo de datos que cubre otra muestra no cuenta como contradicción.
 
 Este candado también se aplica a las objeciones del escéptico y a la lista de deficiencias.
 
@@ -221,10 +221,13 @@ Solo cuenta como "detectado" si falla una reproducción que usó el archivo alte
 | Modelo económico | `gpt-5-mini` (2025-08-07), Azure AI Foundry, despliegue Global Standard |
 | Modelo potente | `gpt-5` (2025-08-07), Azure AI Foundry, despliegue Global Standard, `reasoning_effort=low` |
 | Cálculos | Azure AI Foundry Agent Service + Code Interpreter, con `gpt-5-mini` |
-| Tiempo por artículo | ~7 min de media (entre 3.6 y 15 min) en la colección de 5 artículos, con 2 afirmaciones en paralelo y un límite de 100K tokens/min en gpt-5. El artículo más pesado (Mathys, 7 hojas de cálculo, una de 24 MB) es el más lento. |
-| Costo por artículo | ~US$0.61 de media (US$3.03 los 5 artículos; 103 llamadas, 756K tokens de entrada y 195K de salida) |
+| Tiempo por artículo | **~4.7 min de media** (281 s; entre 3.1 y 7.2 min) en la colección de 5 artículos (1406 s en total), con 2 afirmaciones en paralelo y un límite de 100K tokens/min en gpt-5. El más lento es Mathys (7 hojas de cálculo, una de 24 MB). |
+| Costo por artículo | **~US$0.44 de media** (US$2.19 los 5 artículos; 102 llamadas) |
 
 El costo se estima con los precios públicos por millón de tokens (gpt-5-mini: US$0.25 de entrada y US$2 de salida; gpt-5: US$1.25 y US$10) más US$0.03 por sesión de Code Interpreter. Puede cambiarlos con las variables `ELR_PRICE_*`.
+
+### Ejemplos de salida
+La carpeta [`examples/`](examples/) contiene los dossiers que generó el sistema para los 5 artículos iniciales, el resumen de la colección, el grafo de afirmaciones y el `usage.json` de la corrida oficial.
 
 ## 9. Reglas que respeta el sistema
 - **Solo usa la carpeta del artículo.** No navega por internet, así que no puede consultar revisiones, réplicas, comentarios ni retracciones de otras personas.
@@ -244,9 +247,17 @@ Las afirmaciones se evalúan en paralelo. Al principio, todos los cálculos crea
 
 **Fallo 3: contradicciones demasiado duras y una prueba de detección que se engañaba a sí misma (Parsons et al., 2008; Strittmatter et al., 1993).**
 En Parsons, el artículo reporta IDH1 mutado en 18 de 149 tumores, pero el archivo de datos solo contiene un subconjunto (12 de 105). El sistema lo marcó como "Contradicho", cuando en realidad los datos disponibles no permiten comprobar la cifra completa. Además, nuestra primera prueba de *error injection* daba "detectado" en 2 de 2 casos, pero al revisarla vimos que las contradicciones encontradas no tenían relación con el dato alterado: el recall real era 0 de 2.
-**Corrección:** un "Contradicho" ahora necesita una reproducción fallida con el mismo método o una cita comprobada que contradiga la afirmación; si no, el veredicto es "No se puede evaluar". La evaluación por *error injection* compara contra una corrida base y solo cuenta las detecciones relacionadas con el archivo alterado. El agente de cálculo debe tomar los N y los conteos de los datos, no del texto.
+**Corrección:** un "Contradicho" ahora necesita una reproducción fallida con el mismo método o dos citas comprobadas que se contradigan; si no, el veredicto es "No se puede evaluar". Con este cambio, Parsons pasó de tres "Contradicho" a ninguno, y el caso IDH1 quedó como "No se puede evaluar". La evaluación por *error injection* ahora compara contra una corrida base y solo cuenta las detecciones relacionadas con el archivo alterado.
 
-**Limitaciones conocidas.** Los archivos en formato R (`.rda`, como en Parsons) no se leen directamente. Las páginas escaneadas sin texto se señalan en el dossier, pero no se les aplica OCR. Entre corridas puede variar el número de afirmaciones extraídas (por ejemplo, 4 o 5 en Strittmatter).
+**Fallo 4 (abierto): el sistema todavía no detecta datos corrompidos (Strittmatter et al., 1993).** Con la evaluación honesta, el resultado es **0 de 2 errores detectados, sin falsas alarmas**:
+- *Semilla 0:* se alteró una columna (cromosomas de los controles) que ninguna afirmación llegó a usar en sus cálculos.
+- *Semilla 2:* la afirmación C4 sí usó el archivo alterado, pero recalculó con los tamaños de muestra que dice el texto y no con la columna corrompida, así que no notó el cambio.
+
+Aunque las instrucciones del agente de cálculo piden tomar los N y los conteos de los datos, el modelo a veces los toma del texto. Una mejora futura sería forzar con código un chequeo de consistencia entre los N del texto y los de los datos.
+
+**Decisión de diseño: velocidad frente a precisión en los cálculos.** Mover el agente de Code Interpreter de gpt-5 a gpt-5-mini redujo el tiempo de ~10 a ~4.7 min por artículo y el costo de US$0.57 a US$0.44, y eliminó las afirmaciones perdidas por límite de cuota (4 → 0). A cambio, en un caso (sensibilidad por estadio de CancerSEEK), gpt-5-mini calculó una sensibilidad agregada en lugar de la mediana y no reprodujo 43/73/78 %, mientras que gpt-5 sí lo había hecho. El sistema lo marcó como "No se puede evaluar", no como contradicción. Quien tenga más cuota puede usar `ELR_MODEL_CODE=gpt-5`.
+
+**Limitaciones conocidas.** Los archivos en formato R (`.rda`, como en Parsons) no se leen directamente. El sistema **no hace OCR**: las páginas escaneadas sin capa de texto se señalan en el dossier, pero su contenido no se lee, así que un PDF totalmente escaneado produciría una revisión casi vacía (todo "No se puede evaluar"). Entre corridas puede variar el número de afirmaciones extraídas (por ejemplo, 4 o 5 en Strittmatter).
 
 ## 11. Créditos
 - [PyMuPDF](https://pymupdf.readthedocs.io), [rapidfuzz](https://github.com/rapidfuzz/RapidFuzz), [pandas](https://pandas.pydata.org), [SciPy](https://scipy.org), [Azure AI Projects SDK](https://learn.microsoft.com/azure/foundry/).

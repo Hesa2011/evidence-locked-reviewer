@@ -1,0 +1,42 @@
+{
+ "backend": "azure-foundry",
+ "models": {
+  "cheap": "gpt-5-mini",
+  "strong": "gpt-5",
+  "code": "gpt-5-mini",
+  "reasoning_effort": "low"
+ },
+ "papers": 5,
+ "wall_seconds": 1405.8,
+ "wall_seconds_per_paper": 281.2,
+ "est_cost_usd": 2.191,
+ "est_cost_usd_per_paper": 0.438,
+ "calls": 102,
+ "input_tokens": 740093,
+ "output_tokens": 188721,
+ "api_seconds_sum": 2281.2,
+ "by_model": {
+  "gpt-5-mini": {
+   "calls": 30,
+   "in": 190784,
+   "out": 39951
+  },
+  "gpt-5-mini+code": {
+   "calls": 23,
+   "in": 229485,
+   "out": 71471
+  },
+  "gpt-5": {
+   "calls": 49,
+   "in": 319824,
+   "out": 77299
+  }
+ },
+ "per_paper_seconds": {
+  "01_Meigs_2008_Type_2_Diabetes": 258.6,
+  "02_Cohen_2018_CancerSEEK": 209.7,
+  "03_Strittmatter_1993_APOE_Alzheimers": 184.6,
+  "04_Parsons_2008_Glioblastoma": 279.4,
+  "05_Mathys_2019_Alzheimers_Single_Cell": 429.4
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "nodes": [
+  {
+   "id": "01_Meigs_2008_Type_2_Diabetes:C1",
+   "claim": "El puntaje genético (18 SNPs) está asociado con un mayor riesgo de desarrollar diabetes tipo 2, con aproximadamente 11–12% de aumento del riesgo por alelo de riesgo.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "01_Meigs_2008_Type_2_Diabetes:C2",
+   "claim": "La adición del puntaje genético mejora modestamente la discriminación (C statistic) cuando el modelo sólo está ajustado por sexo, pero no mejora de forma significativa cuando se ajusta por antecedentes familiares o por un modelo clínico completo.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "01_Meigs_2008_Type_2_Diabetes:C3",
+   "claim": "El puntaje genético re-clasifica apropiadamente una pequeña proporción de sujetos; hasta ~4.1% de mejora neta en el modelo ajustado por sexo y ≤2.6% en modelos ajustados por factores adicionales.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "01_Meigs_2008_Type_2_Diabetes:C4",
+   "claim": "Cuando se ajusta por edad (además de sexo) o se estratifica por edad, la mejora en discriminación por añadir el puntaje genético disminuye globalmente, aunque parece mayor entre sujetos <50 años.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "01_Meigs_2008_Type_2_Diabetes:C5",
+   "claim": "Los modelos presentados mostraron calibración adecuada (Hosmer–Lemeshow) según los chi-cuadrado reportados.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "02_Cohen_2018_CancerSEEK:C1",
+   "claim": "CancerSEEK tiene una sensibilidad mediana entre los ocho tipos de cáncer del 70%, con sensibilidad por tipo de tumor que varía desde 33% (mama) hasta 98% (ovario).",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "02_Cohen_2018_CancerSEEK:C2",
+   "claim": "CancerSEEK mostró especificidad >99% en controles sanos, con solo 7 de 812 individuos sin cáncer puntuando como positivos.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "02_Cohen_2018_CancerSEEK:C3",
+   "claim": "La sensibilidad de CancerSEEK varía por estadio, con mediana 43% en estadio I, 73% en estadio II y 78% en estadio III.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "02_Cohen_2018_CancerSEEK:C4",
+   "claim": "Cuando la prueba es positiva, CancerSEEK puede localizar la fuente del tumor a dos sitios anatómicos en una mediana de 83% de los pacientes y a un único órgano en una mediana de 63% de los pacientes.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "02_Cohen_2018_CancerSEEK:C5",
+   "claim": "En los casos con mutaciones detectables en plasma y tumor disponible, la mutación en plasma coincidió con la mutación en el tumor primario en 138 de 153 casos (90%).",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "03_Strittmatter_1993_APOE_Alzheimers:C1",
+   "claim": "ApoE en líquido cefalorraquídeo se une con alta avididad a la péptido ßA4 y a dominios pequeños de ßA4, y los residuos aminoácidos 12-28 de ßA4 son requeridos para esta unión.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "03_Strittmatter_1993_APOE_Alzheimers:C2",
+   "claim": "ApoE está inmunocitoquímicamente localizado en placas seniles, amiloide vascular y ovillos neurofibrilares en tejido cerebral afectado por la enfermedad de Alzheimer (y en un modelo primate envejecido).",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "03_Strittmatter_1993_APOE_Alzheimers:C3",
+   "claim": "La alela APOE-e4 está significativamente sobrerrepresentada en pacientes con enfermedad de Alzheimer familiar de inicio tardío comparada con controles no emparentados de edad similar.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "03_Strittmatter_1993_APOE_Alzheimers:C4",
+   "claim": "La frecuencia observada de APOE-e4 en los controles de este estudio es similar a la informada previamente en otra población de referencia.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "04_Parsons_2008_Glioblastoma:C1",
+   "claim": "Al realizar la secuenciación de 20,661 genes en 22 GBM se identificaron 993 somatic mutations después de excluir un tumor hipermutador, con un promedio de ~47 mutaciones por tumor.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "04_Parsons_2008_Glioblastoma:C2",
+   "claim": "Mutaciones recurrentes en IDH1 (principalmente R132H y R132S) se encontraron en 18 de 149 GBMs (12%), ocurrieron preferentemente en pacientes jóvenes y se asociaron con mayor supervivencia global.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "04_Parsons_2008_Glioblastoma:C3",
+   "claim": "Alteraciones en las vías TP53, RB1 y PI3K/PTEN afectan a una gran fracción de tumores (64%, 68% y 50% respectivamente) y, en la mayoría de los casos, las mutaciones ocurren de forma mutuamente exclusiva dentro de cada vía.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "04_Parsons_2008_Glioblastoma:C4",
+   "claim": "La integración de secuenciación y cambios en el número de copias permitió identificar CAN-genes recurrentes; entre los más frecuentemente alterados se encuentran CDKN2A (50%), TP53, EGFR y PTEN (30–40%).",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "04_Parsons_2008_Glioblastoma:C5",
+   "claim": "Los genes y vías identificados muestran enriquecimiento en cambios de expresión; por ejemplo, 143 genes están sobreexpresados en GBMs en promedio 10-fold respecto a cerebro normal y los conjuntos de genes implicados en vías alteradas están más enriquecidos para cambios de expresión (P < 0.001).",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "05_Mathys_2019_Alzheimers_Single_Cell:C1",
+   "claim": "Se generaron 80,660 perfiles de transcriptoma nuclear de snRNA-seq a partir de la corteza prefrontal de 48 individuos.",
+   "verdict": "No se puede evaluar"
+  },
+  {
+   "id": "05_Mathys_2019_Alzheimers_Single_Cell:C2",
+   "claim": "Identificaron 1,031 genes diferencialmente expresados (DEGs) en la comparación AD-pathology versus no-pathology, con direccionamientos dependientes del tipo celular (fuerte represión en neuronas, activación en oligodendrocitos/astrocitos/microglia).",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "05_Mathys_2019_Alzheimers_Single_Cell:C3",
+   "claim": "Los cambios transcripcionales robustos aparecen ya en etapas tempranas de la progresión patológica; en contraste, los genes upregulated en etapas tardías son principalmente compartidos entre tipos celulares y están relacionados con respuesta al estrés y proteostasis.",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "05_Mathys_2019_Alzheimers_Single_Cell:C4",
+   "claim": "Se identificaron subpoblaciones celulares (40 subpoblaciones) muchas de las cuales están sobrerepresentadas en cerebros con patología de AD; por ejemplo, Ex4, In0, Ast1 y Oli0 asociadas a AD-pathology, y Ex6, In2, Ast0 y Oli1 asociadas a no-pathology (FDR < 0.01, hypergeometric test).",
+   "verdict": "Verificado"
+  },
+  {
+   "id": "05_Mathys_2019_Alzheimers_Single_Cell:C5",
+   "claim": "Hay dimorfismo sexual en las respuestas transcripcionales: las subpoblaciones asociadas a patología están enriquecidas en células femeninas, y las respuestas a patología difieren entre sexos especialmente en oligodendrocitos y neuronas.",
+   "verdict": "No se puede evaluar"
+  }
+ ],
+ "edges": [
+  {
+   "from": "01_Meigs_2008_Type_2_Diabetes",
+   "to": "data:figure_1b_diabetes_incidence_counts.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "01_Meigs_2008_Type_2_Diabetes",
+   "to": "data:table_3_model_discrimination.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "02_Cohen_2018_CancerSEEK",
+   "to": "data:supplementary_tables_S1_to_S11.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "03_Strittmatter_1993_APOE_Alzheimers",
+   "to": "data:reported_e4_frequency_one_patient_per_family.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "03_Strittmatter_1993_APOE_Alzheimers",
+   "to": "data:table_1_allele_frequencies.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "04_Parsons_2008_Glioblastoma",
+   "to": "data:figure_2_idh1_survival_summary.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "04_Parsons_2008_Glioblastoma",
+   "to": "data:table_2_frequently_altered_genes.csv",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_01.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_02.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_03.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_04.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_05.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_06.xlsx",
+   "type": "uses_data"
+  },
+  {
+   "from": "05_Mathys_2019_Alzheimers_Single_Cell",
+   "to": "data:supplementary_table_07.xlsx",
+   "type": "uses_data"
+  }
+ ],
+ "shared_data": {}
+}
