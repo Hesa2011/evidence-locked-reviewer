@@ -1,0 +1,18 @@
+.env
+__pycache__/
+runs/
+data/
+*.pyc
+# local environment, logs and backups
+.venv/
+.pytest_cache/
+*.orig
+runs_*.txt
+backup*/
+*.zip
+# competition data must not be redistributed
+papers/
+*.pdf
+*.xlsx
+*.xls
+*.rda
