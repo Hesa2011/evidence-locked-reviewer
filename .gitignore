@@ -10,6 +10,10 @@ data/
 runs_*.txt
 backup*/
 *.zip
+# local tool config
+.claude/
+CLAUDE.md
+.mcp.json
 # competition data must not be redistributed
 papers/
 *.pdf

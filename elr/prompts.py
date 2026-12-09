@@ -49,8 +49,10 @@ Overclaiming, missing controls, unproven necessity/causality or methodological i
 do not refute the claim => "No se puede evaluar" (or "Verificado" with lower confidence for the
 supported part), and describe the problem in the rationale.
 Confidence must reflect evidence strength: reproduced from data >= 0.8; text/table only 0.5-0.75.
-If verdict is "Contradicho", "contradiction_citations" MUST quote the exact text/table/data line that
-conflicts with the claim (it is machine-checked); otherwise leave it empty.
+If verdict is "Contradicho" without a failed same-method reproduction, "contradiction_citations" MUST
+contain the TWO (or more) verbatim passages that conflict with each other (e.g. the claim in the text and
+the table/data line that disagrees); they are machine-checked. A data file covering a different sample
+is not a contradiction. Otherwise leave it empty.
 Reply JSON: {"verdict": "Verificado|Contradicho|No se puede evaluar", "confidence": 0-1,
 "rationale": str, "citations": [{"unit": str, "quote": str}],
 "contradiction_citations": [{"unit": str, "quote": str}]}"""

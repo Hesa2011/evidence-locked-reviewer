@@ -134,9 +134,10 @@ def review_claim(b: Backend, index: PaperIndex, claim: dict, data_files: list[st
     # quote that conflicts with the claim; otherwise the honest answer is "cannot evaluate".
     c_ok, c_bad = check_citations(index, j.get("contradiction_citations", []))
     j_bad += c_bad
-    if verdict == "Contradicho" and not hard_fail and not c_ok:
+    # A text-based contradiction needs the two conflicting pieces (>= 2 verified quotes).
+    if verdict == "Contradicho" and not hard_fail and len(c_ok) < 2:
         verdict = "No se puede evaluar"
-        j["rationale"] = "[LOCK] Contradicción sin evidencia verificable (ni reproducción con el mismo método ni cita que la contradiga). " + str(j.get("rationale", ""))
+        j["rationale"] = "[LOCK] Contradicción sin evidencia suficiente: no hay una reproducción fallida con el mismo método ni dos citas verificadas que se contradigan. " + str(j.get("rationale", ""))
     if c_ok:
         j_ok = j_ok + [{**c, "role": "contradice"} for c in c_ok]
     return {**claim, "verdict": verdict, "confidence": j.get("confidence"), "rationale": j.get("rationale"),
